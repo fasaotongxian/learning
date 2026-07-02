@@ -43,7 +43,6 @@ private:
 
 public:
     LinkedList() : head(nullptr), tail(nullptr) {}
-
     ~LinkedList() {
         Node* curr = head;
         while (curr) {
@@ -291,7 +290,7 @@ map<char, string> buildDict(const string& filename) {
     map<char, string> dict;
     ifstream fin(filename);
     if (!fin.is_open()) {
-        cerr << "错误：无法打开字典文件 " << filename << endl;
+        cerr << "无法打开字典文件" << filename << endl;
         return dict;
     }
 
@@ -310,7 +309,7 @@ map<char, string> buildDict(const string& filename) {
     return dict;
 }
 
-// 根据字典转换单个token中的每个字符
+// 根据字典转换单个字符
 string convertToken(const string& token, const map<char, string>& dict) {
     string result;
     for (char c : token) {
@@ -414,11 +413,11 @@ void sortAndWrite(LinkedList* list, const string& filename) {
 
 int main() {
     // 1. 读取字典
-    cout << "\n[步骤1] 读取字典文件 dict.txt" << endl;
+    cout << "\n 读取字典文件 dict.txt" << endl;
     map<char, string> dict = buildDict("dict.txt");
 
     // 2. 读取输入文件并转换，存入链表
-    cout << "\n[步骤2] 读取输入文件并转换符号，存入链表" << endl;
+    cout << "\n 读取输入文件并转换符号，存入链表" << endl;
     LinkedList* list = readAndConvert("input.txt", dict);
     if (!list) {
         cerr << "程序终止：无法读取输入文件。" << endl;
@@ -426,11 +425,11 @@ int main() {
     }
 
     // 3. 对链表中的符号串进行计算与替换
-    cout << "\n[步骤3] 模式匹配与计算" << endl;
+    cout << "\n 模式匹配与计算" << endl;
     list->processEach(processNode);
 
     // 打印处理后的链表内容
-    cout << "\n处理后的链表内容: ";
+    cout << "\n 处理后的链表内容: ";
     vector<string> processed = list->collectData();
     for (size_t i = 0; i < processed.size(); i++) {
         cout << processed[i];
@@ -439,7 +438,7 @@ int main() {
     cout << endl;
 
     // 4. 排序并写入文件
-    cout << "\n[步骤4] 排序并写入 output.txt" << endl;
+    cout << "\n 排序并写入 output.txt" << endl;
     sortAndWrite(list, "output.txt");
 
     // 5. 清理
